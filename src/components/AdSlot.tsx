@@ -19,13 +19,12 @@ export function AdSlot({
 }: AdSlotProps) {
   return (
     <aside
-      className={`mx-auto w-full max-w-4xl rounded-2xl border border-dashed border-[var(--border)] bg-[var(--muted)]/50 px-4 py-6 text-center ${className}`}
+      className={`template-card mx-auto w-full max-w-4xl border-dashed bg-[var(--surface-muted)] px-4 py-8 text-center ${className}`}
       style={{ minHeight }}
       aria-label={label}
     >
       {client ? (
         <div className="adsbygoogle text-[var(--ink-muted)] text-sm">
-          {/* After approval: ins.adsbygoogle + (adsbygoogle = window.adsbygoogle || []).push({}) in a client component */}
           <p className="font-medium text-[var(--ink)]">Ad space</p>
           <p className="mt-1 text-xs">
             AdSense client is configured. Replace this block with your official
@@ -38,16 +37,15 @@ export function AdSlot({
             {label}
           </p>
           <p className="mx-auto mt-2 max-w-md text-sm text-[var(--ink-muted)]">
-            This reserved area meets common size guidance for display ads.
-            Add{" "}
-            <code className="rounded bg-[var(--surface)] px-1.5 py-0.5 text-xs">
+            Reserved display area (common template placement). Add{" "}
+            <code className="rounded-md border border-[var(--border)] bg-white px-1.5 py-0.5 text-xs">
               NEXT_PUBLIC_ADSENSE_CLIENT
             </code>{" "}
             in{" "}
-            <code className="rounded bg-[var(--surface)] px-1.5 py-0.5 text-xs">
+            <code className="rounded-md border border-[var(--border)] bg-white px-1.5 py-0.5 text-xs">
               .env.local
             </code>{" "}
-            after Google approves your site.
+            after approval.
           </p>
         </>
       )}

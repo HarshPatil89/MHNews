@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import { getAllSlugs, getPostBySlug, posts } from "@/lib/posts";
 import { site } from "@/lib/site";
 
@@ -37,32 +38,34 @@ export default async function BlogPostPage({ params }: Props) {
   const next = idx > 0 ? posts[idx - 1] : null;
 
   return (
-    <main>
-      <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-        <Link
-          href="/blog"
-          className="text-sm font-semibold text-[var(--accent)] hover:underline"
-        >
-          ← All articles
-        </Link>
+    <main className="bg-[var(--surface)]">
+      <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <Breadcrumb
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Blog", href: "/blog" },
+            { label: post.title },
+          ]}
+        />
         <header className="mt-8">
-          <div className="flex flex-wrap items-center gap-3 text-sm text-[var(--ink-muted)]">
-            <span className="rounded-full bg-[var(--muted)] px-3 py-1 text-xs font-medium text-[var(--ink)]">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
               {post.category}
             </span>
-            <time dateTime={post.date}>
+            <span className="text-sm text-[var(--ink-faint)]">·</span>
+            <time dateTime={post.date} className="text-sm text-[var(--ink-muted)]">
               {new Date(post.date).toLocaleDateString("en-US", {
                 year: "numeric",
                 month: "long",
                 day: "numeric",
               })}
             </time>
-            <span>·</span>
-            <span>{post.readTime}</span>
-            <span>·</span>
-            <span>{site.author}</span>
+            <span className="text-sm text-[var(--ink-faint)]">·</span>
+            <span className="text-sm text-[var(--ink-muted)]">{post.readTime}</span>
+            <span className="text-sm text-[var(--ink-faint)]">·</span>
+            <span className="text-sm text-[var(--ink-muted)]">{site.author}</span>
           </div>
-          <h1 className="mt-6 font-[family-name:var(--font-display)] text-3xl font-semibold leading-tight tracking-tight text-[var(--ink)] sm:text-4xl lg:text-5xl">
+          <h1 className="mt-6 font-[family-name:var(--font-display)] text-3xl font-semibold leading-[1.15] tracking-tight text-[var(--ink)] sm:text-4xl lg:text-[2.75rem]">
             {post.title}
           </h1>
           <p className="mt-6 text-xl leading-relaxed text-[var(--ink-muted)]">
@@ -71,13 +74,16 @@ export default async function BlogPostPage({ params }: Props) {
         </header>
 
         <div
-          className={`mt-12 h-48 w-full rounded-2xl bg-gradient-to-br sm:h-56 ${post.coverGradient}`}
+          className={`mt-10 h-52 w-full rounded-2xl bg-gradient-to-br sm:h-64 ${post.coverGradient}`}
           role="presentation"
         />
 
-        <div className="prose-custom mt-12">
+        <div className="prose-article mt-12 max-w-none">
           {post.content.map((paragraph, i) => (
-            <p key={i} className="mb-6 text-lg leading-[1.75] text-[var(--ink)]">
+            <p
+              key={i}
+              className="mb-6 text-[17px] leading-[1.8] text-[var(--ink)] sm:text-lg"
+            >
               {paragraph}
             </p>
           ))}
@@ -86,8 +92,8 @@ export default async function BlogPostPage({ params }: Props) {
         <AdSlot className="mt-14" minHeight={280} />
 
         <footer className="mt-16 border-t border-[var(--border)] pt-10">
-          <p className="text-sm text-[var(--ink-muted)]">
-            Thanks for reading. Questions?{" "}
+          <p className="text-center text-sm text-[var(--ink-muted)] sm:text-left">
+            Thanks for reading.{" "}
             <Link
               href="/contact"
               className="font-semibold text-[var(--accent)] hover:underline"
@@ -97,18 +103,18 @@ export default async function BlogPostPage({ params }: Props) {
             .
           </p>
           <nav
-            className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-between"
+            className="mt-8 grid gap-4 sm:grid-cols-2"
             aria-label="Adjacent posts"
           >
             {prev ? (
               <Link
                 href={`/blog/${prev.slug}`}
-                className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 transition hover:border-[var(--accent)]/40 sm:max-w-[48%]"
+                className="template-card template-card-hover group block p-5"
               >
                 <span className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-faint)]">
-                  Older
+                  ← Previous
                 </span>
-                <span className="mt-1 block font-[family-name:var(--font-display)] font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
+                <span className="mt-2 block font-[family-name:var(--font-display)] text-base font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
                   {prev.title}
                 </span>
               </Link>
@@ -118,12 +124,12 @@ export default async function BlogPostPage({ params }: Props) {
             {next ? (
               <Link
                 href={`/blog/${next.slug}`}
-                className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-right transition hover:border-[var(--accent)]/40 sm:max-w-[48%]"
+                className="template-card template-card-hover group block p-5 sm:text-right"
               >
                 <span className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-faint)]">
-                  Newer
+                  Next →
                 </span>
-                <span className="mt-1 block font-[family-name:var(--font-display)] font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
+                <span className="mt-2 block font-[family-name:var(--font-display)] text-base font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
                   {next.title}
                 </span>
               </Link>

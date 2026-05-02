@@ -1,17 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f4ef;
-  --foreground: #14120f;
-  --surface: #fffcf7;
-  --surface-warm: #f3ece3;
-  --muted: #ebe4d8;
-  --border: #e0d6c8;
-  --ink: #14120f;
-  --ink-muted: #5c554c;
-  --ink-faint: #8a8277;
-  --accent: #b54a2a;
-  --accent-hover: #943c22;
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --muted: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --ink-faint: #94a3b8;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: #eef2ff;
 }
 
 @theme inline {
@@ -24,9 +26,42 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* Subtle dot grid — common on landing/blog templates */
+.bg-template-dots {
+  background-color: var(--surface-muted);
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgb(148 163 184 / 0.22) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+.template-card {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+}
+
+.template-card-hover {
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.template-card-hover:hover {
+  border-color: var(--border-strong);
+  box-shadow:
+    0 4px 6px -1px rgb(15 23 42 / 0.07),
+    0 2px 4px -2px rgb(15 23 42 / 0.05);
+  transform: translateY(-2px);
 }
